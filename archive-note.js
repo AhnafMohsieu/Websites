@@ -270,6 +270,7 @@
     ".wsc-toast.is-on{opacity:1}",
     ".wsc-backdrop{position:fixed;inset:0;background:rgba(20,32,43,.45);z-index:2147483010;display:none;justify-content:flex-end}",
     ".wsc-backdrop.is-open{display:flex}",
+    ".wsc-drawer,.wsc-drawer *{box-sizing:border-box}",
     ".wsc-drawer{width:min(420px,100vw);height:100%;background:#fff;color:#14202B;display:flex;flex-direction:column;font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:-12px 0 36px rgba(0,0,0,.2)}",
     ".wsc-head{padding:16px 18px;border-bottom:1px solid #D5DCE3;display:flex;justify-content:space-between;align-items:center;gap:12px}",
     ".wsc-head h3{margin:0;font-size:16px;font-weight:700;color:#14202B}",
