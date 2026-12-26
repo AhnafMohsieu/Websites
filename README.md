@@ -9,9 +9,9 @@ static capture of the running install:
 
 | Build | Archive | Pages | Catalogue | Weight |
 |---|---|---|---|---|
-| NoriBD — seafood e-commerce | [/nori/](https://ahnafmohsieu.github.io/Websites/nori/) | 45 | 22 products, 6 categories | 63 MB |
-| Bangu Bhozon — multi-category retail | [/bangubhozon/](https://ahnafmohsieu.github.io/Websites/bangubhozon/) | 83 | 60 products, 6 departments | 40 MB |
-| Cafe Neptune — takeaway ordering | [/cafe-neptune/](https://ahnafmohsieu.github.io/Websites/cafe-neptune/) | 81 | 55 products, 5 categories | 16 MB |
+| NoriBD — seafood e-commerce | [/nori/](https://ahnafmohsieu.github.io/Websites/nori/) | 45 | 22 products, 6 categories | 65.2 MiB |
+| Bangu Bhozon — multi-category retail | [/bangubhozon/](https://ahnafmohsieu.github.io/Websites/bangubhozon/) | 83 | 60 products, 6 departments | 42.7 MiB |
+| Cafe Neptune — takeaway ordering | [/cafe-neptune/](https://ahnafmohsieu.github.io/Websites/cafe-neptune/) | 81 | 55 products, 5 categories | 17.1 MiB |
 
 The landing page is https://ahnafmohsieu.github.io/Websites/.
 
@@ -36,28 +36,32 @@ script, with absolute URLs rewritten to relative paths so the capture works
 from any host.
 
 Browsing is real — navigation, catalogue, product pages, galleries, responsive
-layout. Anything requiring PHP or MySQL is not: cart, checkout, payment
-callbacks, account pages, contact form. GitHub Pages serves static files only.
+layout — and a client-side **Demo Cart** (`localStorage`, per store) simulates
+adding items, quantity updates, Dhaka vs. outside-Dhaka delivery fees, and demo
+checkout with bKash, Nagad, Rocket, or cash on delivery. No data leaves the
+browser and no real payment or order occurs. Everything requiring PHP or MySQL
+(live payments, real order processing, wishlist sync, account pages, search,
+comments, and contact forms) is intercepted with a clear message instead of
+navigating to a dead endpoint.
 
-Each archive page carries a small fixed banner: a link back to this hub, a note
-that ordering is disabled, and a script that intercepts cart and wishlist clicks
-so they explain themselves instead of navigating to a dead endpoint. Pages that
-only exist behind PHP (filtered pagination, account actions, `wp-json`, XML-RPC
-and RSS feeds) are not captured, and their links are removed rather than left
-dangling; anything else that misses lands on `404.html`, which works out which
-archive you were in and offers that shop's homepage.
+Each archive page carries a small fixed banner linking back to this hub. Pages
+that only exist behind PHP (filtered pagination, account actions, `wp-json`,
+XML-RPC, and RSS feeds) are not captured, and their links are removed rather
+than left dangling; anything else that misses lands on `404.html`, which works
+out which archive you were in and offers that shop's homepage.
 
 Two small scripts make the captures behave on a static host:
 
 - `archive-boot.js` loads synchronously in `<head>`. WooCommerce and the wishlist
-  plugin poll for cart fragments and wishlist state while the page is still
-  parsing; here those polls are answered locally with an empty payload, which
-  removes two failed requests per page and stops the wishlist script from
-  throwing on a response it never got.
-- `archive-note.js` loads at the end of `<body>`: it guards cart, checkout,
-  wishlist, search, comment, contact and account forms, rebases any
-  root-relative asset URL a plugin injects after load, and keeps the banner
-  dismissal in `localStorage`.
+  plugin poll for cart fragments and wishlist state (`?wc-ajax=get_refreshed_fragments`,
+  `?wc-ajax=tinvwl`) while the page is still parsing; here those polls are
+  answered locally with empty payloads, which removes two failed requests per
+  page and stops the wishlist script from throwing on a response it never got.
+- `archive-note.js` loads at the end of `<body>`: it powers the client-side
+  **Demo Cart** (simulated bKash/Nagad/Rocket/COD checkout stored in
+  `localStorage` per storefront), intercepts wishlist/search/comment/contact/account
+  forms cleanly, rebases any root-relative asset URL a plugin injects after load,
+  and keeps banner dismissal in `localStorage`.
 
 Both script tags carry a `?v=` stamp written by `tools/inject-note.js`. Bump `V`
 there when either script changes, or a returning visitor keeps running the copy
@@ -115,8 +119,8 @@ The source installs live in Local by Flywheel. To re-capture one:
    node tools/check-css.js ../cafe-neptune
    ```
 
-6. Add the archive banner, the back-link, and the cart guard with
-   `tools/inject-note.js`:
+6. Add the archive banner, the back-link, and the Demo Cart / form guard script
+   wiring with `tools/inject-note.js`:
 
    ```bash
    node tools/inject-note.js --dir ../cafe-neptune --root ..
@@ -160,7 +164,7 @@ database, theme, plugins, and media — onto any PHP host.
 ## Editing
 
 `index.html` is hand-written; `styles.css` holds the design tokens; `shots/`
-holds the hub thumbnails — desktop and mobile renditions of each homepage,
+holds the hub thumbnails — desktop and mobile renditions of each site,
 captured from the archives themselves. No build step. Served from `main` /
 `/ (root)` by GitHub Pages.
 
