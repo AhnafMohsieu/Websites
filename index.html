@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Websites — Md. Mahin Ahmed</title>
-<meta name="description" content="Three WordPress storefronts built for Bangladeshi retail — NoriBD seafood, Bangu Bhozon multi-category retail, and Cafe Neptune takeaway. Browse each build as a static archive.">
+<meta name="description" content="Three WordPress storefronts built for Bangladeshi retail — NoriBD seafood, Bangu Bhozon multi-category retail, and Cafe Neptune takeaway. Browse each build as a static archive with a client-side demo cart.">
+<link rel="canonical" href="https://ahnafmohsieu.github.io/Websites/">
 <meta property="og:title" content="Websites — Md. Mahin Ahmed">
-<meta property="og:description" content="Three WordPress storefronts for Bangladeshi retail, browsable as static archives: NoriBD, Bangu Bhozon, and Cafe Neptune.">
+<meta property="og:description" content="Three WordPress storefronts for Bangladeshi retail, browsable as static archives with a client-side demo cart: NoriBD, Bangu Bhozon, and Cafe Neptune.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahnafmohsieu.github.io/Websites/">
 <meta property="og:image" content="https://ahnafmohsieu.github.io/Portfolio/assets/og.png">
@@ -38,8 +39,8 @@
   <section class="hero shell" id="top" aria-labelledby="hero-title">
     <p class="eyebrow">Case studies · WordPress · WooCommerce</p>
     <h1 id="hero-title">Three storefronts for Bangladeshi retail</h1>
-    <p class="lede">Seafood, general retail, and a cafe takeaway counter. Each is built on WordPress with the payment methods local customers actually use: bKash, Nagad, cards, and cash on delivery. All three can be browsed right here — every page, product, and asset was captured from the working installs.</p>
-    <p class="hero__hint">Open a build and click around. The archives are static captures, so the cart and checkout are inert; everything else behaves like the original site.</p>
+    <p class="lede">Seafood, general retail, and a cafe takeaway counter. Each is built on WordPress with the payment methods local customers actually use: bKash, Nagad, Rocket, cards, and cash on delivery. All three can be browsed right here — every page, product, and asset was captured from the working installs.</p>
+    <p class="hero__hint">Open a build and click around. The archives are static captures with a client-side Demo Cart (simulated bKash, Nagad, Rocket, and COD checkout in your browser — no real payments or orders).</p>
   </section>
 
   <section class="section shell" id="sites" aria-labelledby="sites-title">
@@ -49,7 +50,7 @@
     </div>
 
     <article class="site">
-      <a class="site__shot" href="nori/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:720px)" srcset="shots/nori-mobile.jpg"><img src="shots/nori.jpg" alt="" loading="lazy" decoding="async"></picture></a>
+      <a class="site__shot" href="nori/" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:720px)" srcset="shots/nori-mobile.jpg"><img src="shots/nori.jpg" alt="" decoding="async"></picture></a>
       <h3 class="site__title">NoriBD — Seafood E-commerce</h3>
       <p class="site__meta">WordPress · WooCommerce · bKash / Nagad / cards · Cash on delivery</p>
       <p class="site__desc">A seafood shop built around freshness and trust: product catalogue with weight and cut options, cart and checkout tuned for mobile, and delivery-area logic for Dhaka. Payment includes the Bangladeshi wallets plus cash on delivery, because a large share of customers will not prepay for perishable food.</p>
@@ -57,7 +58,7 @@
         <div><dt>Built with</dt><dd>WordPress, WooCommerce, custom theme work</dd></div>
         <div><dt>Catalogue</dt><dd>22 products across 6 categories</dd></div>
         <div><dt>Payments</dt><dd>bKash, Nagad, card, cash on delivery</dd></div>
-        <div><dt>Archive</dt><dd>45 pages · 63 MB captured</dd></div>
+        <div><dt>Archive</dt><dd>45 pages · 65.2 MiB captured</dd></div>
       </dl>
       <p class="site__actions"><a class="btn btn--solid" href="nori/">Open the NoriBD archive</a></p>
     </article>
@@ -71,7 +72,7 @@
         <div><dt>Built with</dt><dd>WordPress, WooCommerce, multi-category taxonomy</dd></div>
         <div><dt>Catalogue</dt><dd>60 products across six departments</dd></div>
         <div><dt>Departments</dt><dd>Gadgets, fashion, groceries, books, home, seafood</dd></div>
-        <div><dt>Archive</dt><dd>83 pages · 40 MB captured</dd></div>
+        <div><dt>Archive</dt><dd>83 pages · 42.7 MiB captured</dd></div>
       </dl>
       <p class="site__actions"><a class="btn btn--solid" href="bangubhozon/">Open the Bangu Bhozon archive</a></p>
     </article>
@@ -85,7 +86,7 @@
         <div><dt>Built with</dt><dd>WordPress, WooCommerce</dd></div>
         <div><dt>Catalogue</dt><dd>55 products across 5 categories</dd></div>
         <div><dt>Model</dt><dd>Takeaway ordering, mobile-first</dd></div>
-        <div><dt>Archive</dt><dd>81 pages · 16 MB captured</dd></div>
+        <div><dt>Archive</dt><dd>81 pages · 17.1 MiB captured</dd></div>
       </dl>
       <p class="site__actions"><a class="btn btn--solid" href="cafe-neptune/">Open the Cafe Neptune archive</a></p>
     </article>
@@ -98,9 +99,9 @@
     </div>
     <div class="notice">
       <p><strong>They are static captures of running WordPress installs.</strong> I restarted each site locally against its own database on 24 October 2026, crawled every page — homepage, shop, all product pages, categories, about and contact — and saved the rendered HTML with its images, stylesheets, and scripts. The originals were built on Pantheon staging hosts that have since been deleted.</p>
-      <p><strong>What works:</strong> navigation, category browsing, product pages, galleries where the original had them, and every layout at every screen size. Links inside a capture are rewritten to relative paths, so the archive works from any host, not just this one.</p>
-      <p><strong>What cannot work:</strong> anything that needs PHP or a database — adding to cart, checkout, payment callbacks, account pages, and the contact form. GitHub Pages serves files and does not execute WordPress. A click on a cart button says so instead of failing silently. These captures exist so the work can be seen, not so it can take an order.</p>
-      <p>The full build of each site survives as an All-in-One WP Migration archive with its database, theme, plugins, and media. <a href="https://github.com/AhnafMohsieu/Websites/blob/main/IMPORT.md">IMPORT.md</a> documents restoring one onto any PHP host in about fifteen minutes; that is the path to a shop that actually takes orders.</p>
+      <p><strong>What works:</strong> navigation, category browsing, product pages, galleries where the original had them, every layout at every screen size, and a client-side <strong>Demo Cart</strong> stored locally in your browser so you can test adding items, adjusting quantities, picking Dhaka vs. outside-Dhaka delivery, and stepping through simulated bKash, Nagad, Rocket, or cash-on-delivery checkout.</p>
+      <p><strong>What cannot work:</strong> anything that needs PHP or a database — live payments, real order processing, wishlist sync, account pages, search, comments, and the contact form. GitHub Pages serves files and does not execute WordPress. Those actions show a clear notice instead of failing silently.</p>
+      <p>The full build of each site survives as an All-in-One WP Migration archive with its database, theme, plugins, and media. <a href="https://github.com/AhnafMohsieu/Websites/blob/main/IMPORT.md">IMPORT.md</a> documents restoring one onto any PHP host; that is the path to a shop that actually takes orders.</p>
     </div>
   </section>
 
@@ -111,7 +112,7 @@
       <p class="lede">For a walkthrough of any build, or the full export archive, get in touch.</p>
     </div>
     <ul class="contact">
-      <li><span class="contact__label">Email</span><a href="mailto:hello@websites.com">hello@websites.com</a></li>
+      <li><span class="contact__label">Email</span><a href="mailto:mahinahmed923@gmail.com">mahinahmed923@gmail.com</a></li>
       <li><span class="contact__label">GitHub</span><a href="https://github.com/AhnafMohsieu">github.com/AhnafMohsieu</a></li>
       <li><span class="contact__label">Portfolio</span><a href="https://ahnafmohsieu.github.io/Portfolio/">ahnafmohsieu.github.io/Portfolio</a></li>
     </ul>
