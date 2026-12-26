@@ -211,9 +211,16 @@
     var price = priceEl ? parsePrice(priceEl.textContent) : 0;
 
     var imgEl = isSingle
-      ? document.querySelector(".woocommerce-product-gallery__image img, .wp-post-image")
-      : card.querySelector("img");
-    var img = imgEl ? (imgEl.getAttribute("src") || "") : "";
+      ? document.querySelector(".woocommerce-product-gallery__image img, img.attachment-woocommerce_single, img.wp-post-image, .single-product-image img")
+      : card.querySelector("img.attachment-woocommerce_thumbnail, img.product-loop-image, img");
+    var rawImg = imgEl
+      ? (imgEl.getAttribute("data-src") || imgEl.getAttribute("data-lazy-src") || imgEl.currentSrc || imgEl.src || "")
+      : "";
+    if (/^data:image\//i.test(rawImg)) rawImg = "";
+    var img = "";
+    if (rawImg) {
+      try { img = new URL(rawImg, location.href).href; } catch (e) { img = rawImg; }
+    }
 
     var qtyInput = isSingle ? document.querySelector("form.cart input.qty") : null;
     var qty = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : Math.max(1, parseInt(control.getAttribute("data-quantity"), 10) || 1);
