@@ -11,9 +11,11 @@
   "use strict";
 
   var POLL = /[?&]wc-ajax=/;
+  var TINVWL = /(?:[?&]wc-ajax=tinvwl\b|[?&]tinvwl=)/i;
+  var WP_JSON_URL = /\/wp-json\//i;
 
   function payload(url) {
-    return /tinvwl=/.test(url) ? "{}" : '{"fragments":{},"cart_hash":""}';
+    return TINVWL.test(url) ? "{}" : '{"fragments":{},"cart_hash":""}';
   }
 
   function define(xhr, name, value) {
@@ -24,11 +26,21 @@
 
   function finish(xhr, url) {
     var body = payload(url);
+    var responseVal = body;
+    if (xhr.responseType === "json") {
+      try {
+        responseVal = JSON.parse(body);
+      } catch (e) {
+        responseVal = null;
+      }
+    }
     define(xhr, "readyState", 4);
     define(xhr, "status", 200);
     define(xhr, "statusText", "OK");
-    define(xhr, "responseText", body);
-    define(xhr, "response", body);
+    if (!xhr.responseType || xhr.responseType === "text") {
+      define(xhr, "responseText", body);
+    }
+    define(xhr, "response", responseVal);
     xhr.getAllResponseHeaders = function () {
       return "content-type: application/json\r\n";
     };
@@ -84,11 +96,17 @@
 
   /*
    * Contact Form 7 fetches its form schema from wp-json and throws the failed
-   * Response object when the host answers 404. Nothing can consume that error
-   * here — the form is blocked at submit — so keep it out of the console.
+   * Response object when the host answers 404. Suppress only wp-json/CF7
+   * Response rejections so unrelated fetch failures remain visible.
    */
   window.addEventListener("unhandledrejection", function (event) {
-    if (typeof Response !== "undefined" && event.reason instanceof Response) event.preventDefault();
+    var r = event.reason;
+    if (typeof Response !== "undefined" && r instanceof Response) {
+      var u = typeof r.url === "string" ? r.url : "";
+      if (WP_JSON_URL.test(u) || /contact-form-7/i.test(u)) {
+        event.preventDefault();
+      }
+    }
   });
 
   /*
