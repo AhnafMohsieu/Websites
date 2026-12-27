@@ -357,7 +357,7 @@ const pageQueue = [];
   const seeds = await sitemapUrls();
   seeds.push("/", "/shop/", "/cart/", "/checkout/", "/my-account/", "/about-us/", "/contact-us/");
   console.log(`  seeds: ${seeds.length}`);
-  for (const s of seeds) if (!shouldSkip(s)) pageQueue.push(s);
+  for (const s of seeds) if (!s.includes("?") && !shouldSkip(s)) pageQueue.push(s);
 
   let active = 0;
   let pages = 0;

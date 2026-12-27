@@ -1,9 +1,9 @@
 {
-  "source": "http://127.0.0.1:8081",
+  "source": "http://localhost:10090",
   "label": "NoriBD",
-  "capturedAt": "2026-10-24T09:05:54.977Z",
-  "pages": 49,
-  "assets": 333,
-  "sizeMB": 61.9,
+  "capturedAt": "2026-12-27T17:43:02.371Z",
+  "pages": 47,
+  "assets": 363,
+  "sizeMB": 60.6,
   "unreachable": []
 }
