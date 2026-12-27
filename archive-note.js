@@ -112,15 +112,40 @@
   }
 
   // ---------- Archive banner ----------
+  function syncNoteOffset() {
+    var h = 0;
+    if (note && note.isConnected) {
+      var rect = note.getBoundingClientRect();
+      if (rect && rect.height > 0) h = Math.ceil(rect.height);
+    }
+    try {
+      document.documentElement.style.setProperty("--wsc-note-h", h + "px");
+    } catch (e) {}
+  }
+
+  function updateNoteCopy() {
+    if (!note) return;
+    var span = note.querySelector("span");
+    if (!span) return;
+    if (/cart and checkout are disabled\.?/i.test(span.innerHTML)) {
+      span.innerHTML = span.innerHTML.replace(
+        /cart and checkout are disabled\.?/i,
+        "demo cart runs locally in your browser; checkout is simulated."
+      );
+    }
+  }
+
   function dismiss() {
     try { localStorage.setItem(NOTE_KEY, "1"); } catch (e) {}
     if (note) note.remove();
     note = null;
+    syncNoteOffset();
   }
 
   var remembered = false;
   try { remembered = localStorage.getItem(NOTE_KEY) === "1"; } catch (e) {}
   if (remembered) dismiss();
+  else updateNoteCopy();
 
   document.addEventListener("click", function (event) {
     var btn = event.target && event.target.closest && event.target.closest("#mirror-note button");
@@ -363,6 +388,20 @@
     var rawImg = imgEl
       ? (imgEl.getAttribute("data-src") || imgEl.getAttribute("data-lazy-src") || imgEl.currentSrc || imgEl.src || "")
       : "";
+    if (!rawImg || /^data:/i.test(rawImg)) {
+      var bgRoot = isSingle ? (card !== document ? card : null) : card;
+      var bgEl = bgRoot && bgRoot.querySelector
+        ? bgRoot.querySelector(".dummy-img, .product-img-wrap [style*='background-image'], [style*='background-image']")
+        : null;
+      if (bgEl) {
+        var bgStyle = bgEl.getAttribute("style") || "";
+        if (!bgStyle && window.getComputedStyle) {
+          try { bgStyle = window.getComputedStyle(bgEl).backgroundImage || ""; } catch (e) {}
+        }
+        var bm = bgStyle.match(/url\(\s*(['"]?)([^'")]+)\1\s*\)/i);
+        if (bm && bm[2]) rawImg = bm[2].trim();
+      }
+    }
     var img = sanitizeUrl(rawImg);
 
     var qtyInput = formEl ? formEl.querySelector("input.qty") : null;
@@ -398,7 +437,10 @@
     }
 
     var url = location.href;
-    var linkEl = !isSingle ? card.querySelector("a[href*='/product/']") : null;
+    var linkEl = !isSingle
+      ? (card.querySelector("a[href*='/product/'], a[href^='product/']")
+        || (card.closest && card.closest("a[href*='/product/'], a[href^='product/']")))
+      : null;
     if (linkEl && linkEl.href) url = linkEl.href;
 
     var item = { id: id.slice(0, 120), name: name.slice(0, 200), price: price, qty: qty, img: img, url: sanitizeUrl(url) };
@@ -452,11 +494,18 @@
   // ---------- UI injection (scoped wsc-* classes) ----------
   var style = document.createElement("style");
   style.textContent = [
-    ".wsc-fab{position:fixed;right:18px;bottom:18px;z-index:2147483000;background:#14202B;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 18px;font:600 13.5px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px rgba(20,32,43,.28)}",
+    ":root{--wsc-note-h:0px}",
+    "#mirror-note,.mirror-note{z-index:2147482990 !important}",
+    "#callnowbutton,.call-now-button{z-index:999990 !important;bottom:calc(70px + var(--wsc-note-h)) !important}",
+    ".whatsapp-float{bottom:calc(16px + var(--wsc-note-h)) !important;z-index:1000002 !important}",
+    ".qlwapp__container.qlwapp__container--bottom-left{bottom:var(--wsc-note-h) !important;z-index:1000002 !important}",
+    ".qlwapp__container.qlwapp__container--bottom-right{bottom:calc(56px + var(--wsc-note-h)) !important;z-index:1000002 !important}",
+    "html body.wsc-drawer-open #callnowbutton,html body.wsc-drawer-open .call-now-button,html body.wsc-drawer-open .whatsapp-float,html body.wsc-drawer-open .qlwapp__container,html body.wsc-drawer-open #qlwapp{display:none !important;opacity:0 !important;pointer-events:none !important;visibility:hidden !important}",
+    ".wsc-fab{position:fixed;right:18px;bottom:calc(14px + var(--wsc-note-h));z-index:2147483000;background:#14202B;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 18px;font:600 13.5px/1.1 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px rgba(20,32,43,.28)}",
     ".wsc-fab:hover{background:#0E5A6B}",
     ".wsc-fab:focus-visible,.wsc-drawer button:focus-visible,.wsc-drawer input:focus-visible,.wsc-drawer select:focus-visible{outline:2px solid #0E5A6B;outline-offset:2px}",
     ".wsc-fab-count{background:#0E5A6B;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-variant-numeric:tabular-nums}",
-    ".wsc-toast{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:2147483005;background:#14202B;color:#fff;padding:10px 16px;border-radius:6px;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms ease}",
+    ".wsc-toast{position:fixed;left:50%;bottom:calc(68px + var(--wsc-note-h));transform:translateX(-50%);z-index:2147483005;background:#14202B;color:#fff;padding:10px 16px;border-radius:6px;font:500 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms ease}",
     ".wsc-toast.is-on{opacity:1}",
     ".wsc-backdrop{position:fixed;inset:0;background:rgba(20,32,43,.45);z-index:2147483010;display:none;justify-content:flex-end}",
     ".wsc-backdrop.is-open{display:flex}",
@@ -712,6 +761,7 @@
       document.body.style.overflow = "hidden";
     }
     drawerOpen = true;
+    document.body.classList.add("wsc-drawer-open");
     backdrop.classList.add("is-open");
     fab.setAttribute("aria-expanded", "true");
     renderDrawer();
@@ -722,6 +772,7 @@
   function closeDrawer() {
     if (!drawerOpen) return;
     drawerOpen = false;
+    document.body.classList.remove("wsc-drawer-open");
     backdrop.classList.remove("is-open");
     fab.setAttribute("aria-expanded", "false");
     document.body.style.overflow = prevBodyOverflow;
@@ -838,6 +889,14 @@
     if (drawerOpen) renderDrawer();
   });
 
+  function isVariationSelectionNeeded(el) {
+    if (!el || !el.classList) return false;
+    return el.classList.contains("wc-variation-selection-needed")
+      || el.classList.contains("disabled")
+      || el.getAttribute("aria-disabled") === "true"
+      || !!el.disabled;
+  }
+
   // Intercept Add to Cart, Wishlist, and Cart/Checkout links
   document.addEventListener("click", function (event) {
     if (!event.target || !event.target.closest) return;
@@ -848,6 +907,12 @@
       var isSingleBtn = addBtn.classList.contains("single_add_to_cart_button") || !!addBtn.closest("form.cart");
       if (!isSingleBtn && addBtn.classList.contains("product_type_variable")) {
         // Let visitors navigate to the product page to pick options/variants.
+        return;
+      }
+      if (isSingleBtn && isVariationSelectionNeeded(addBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        showToast("Please choose a product option first.");
         return;
       }
       event.preventDefault();
@@ -883,6 +948,10 @@
       event.preventDefault();
       event.stopPropagation();
       var btn = form.querySelector(ADD_SELECTOR) || form;
+      if (isVariationSelectionNeeded(btn)) {
+        showToast("Please choose a product option first.");
+        return;
+      }
       addItem(extractItem(btn));
       return;
     }
@@ -909,9 +978,17 @@
     }, 1200);
   });
 
+  syncNoteOffset();
+  window.addEventListener("resize", syncNoteOffset);
+  if (note && window.ResizeObserver) {
+    new ResizeObserver(syncNoteOffset).observe(note);
+  }
   renderBadge(loadCart());
   sweep();
   [400, 1200, 2500].forEach(function (delay) {
-    setTimeout(sweep, delay);
+    setTimeout(function () {
+      syncNoteOffset();
+      sweep();
+    }, delay);
   });
 })();
